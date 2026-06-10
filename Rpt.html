@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overtime Request Report</title>
+
+<link rel="icon" type="image/png" href="Logo.png">
+<link rel="shortcut icon" type="image/png" href="Logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#e5e7eb;
+    padding:20px;
+}
+
+.report{
+    width:210mm;
+    max-width:100%;
+    min-height:297mm;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border:1px solid #d1d5db;
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.logo-section{
+    width:140px;
+}
+
+.logo-section img{
+    width:120px;
+    height:auto;
+}
+
+.title-section{
+    flex:1;
+    padding-top:8px;
+}
+
+.title-wrap{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.line{
+    flex:1;
+    height:4px;
+    background:#0b3b8f;
+}
+
+.title{
+    color:#0b3b8f;
+    font-size:24px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.report-location{
+    color:#475569;
+    font-size:14px;
+    margin-top:10px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width:100%;
+}
+
+.subline{
+    width:180px;
+    height:2px;
+    background:#0b3b8f;
+    margin:auto;
+    margin-top:8px;
+}
+
+/* INFO BOX */
+
+.card{
+    border:2px solid #1d4ed8;
+    border-radius:8px;
+    margin-bottom:18px;
+    overflow:hidden;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+}
+
+.info-item{
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border-right:1px solid #d1d5db;
+}
+
+.info-item:last-child{
+    border-right:none;
+}
+
+.icon{
+    font-size:24px;
+}
+
+.label{
+    font-weight:600;
+    color:#111827;
+}
+
+.value{
+    margin-left:auto;
+    font-size:16px;
+}
+
+/* SUMMARY */
+
+.summary{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+.summary-box{
+    text-align:center;
+    padding:18px;
+}
+
+.summary-box:first-child{
+    border-right:1px solid #d1d5db;
+}
+
+.summary-label{
+    color:#1e3a8a;
+    font-weight:600;
+    font-size:18px;
+}
+
+.summary-value{
+    font-size:36px;
+    font-weight:700;
+    margin-top:8px;
+}
+
+.summary-hours{
+    font-size:30px;
+    font-weight:700;
+    margin-top:8px;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    background:#003b8f;
+    color:#fff;
+    padding:12px 18px;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* DESCRIPTION */
+
+.description{
+    min-height:120px;
+    padding:25px;
+    font-size:18px;
+    line-height:1.5;
+}
+
+/* EMPLOYEE TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+th{
+    background:#eef4ff;
+    color:#0b3b8f;
+    padding:14px;
+    text-align:left;
+    font-size:14px;
+    vertical-align:middle;
+}
+
+td{
+    padding:12px 14px;
+    border-top:1px solid #dbeafe;
+    font-size:14px;
+    text-align:left;
+    vertical-align:top;
+    word-break:break-word;
+}
+
+th:nth-child(1), td:nth-child(1){width:24px;}
+
+th:nth-child(2), td:nth-child(2){width:90px;}
+
+th:nth-child(3), td:nth-child(3){width:220px;}
+
+th:nth-child(4), td:nth-child(4){width:180px;}
+
+th:nth-child(5), td:nth-child(5){width:100px;}
+
+th:nth-child(6), td:nth-child(6){width:170px;}
+
+.activity-detail-row td{
+    padding:10px 14px;
+    border-top:1px solid #dbeafe;
+    background:#fff1f0;
+    font-size:13px;
+    color:#d32f2f;
+}
+
+.activity-detail-row strong{
+    color:#d32f2f;
+}
+
+.activity-row{
+    padding:16px;
+    border-top:1px solid #d1d5db;
+    font-size:14px;
+}
+
+/* APPROVAL */
+
+.approval{
+    border:2px solid #16a34a;
+    border-radius:8px;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+.approval-label{
+    color:#166534;
+    font-weight:700;
+    font-size:22px;
+}
+
+/* SIGNATURE */
+
+.signature{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border:2px solid #1d4ed8;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.sig-box{
+    min-height:220px;
+}
+
+.sig-header{
+    background:#003b8f;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+    font-size:22px;
+    font-weight:600;
+}
+
+.sig-content{
+    padding:30px;
+    text-align:center;
+}
+
+.sig-position{
+    color:#475569;
+    font-size:15px;
+    margin-top:4px;
+}
+
+.sign-line{
+    width:70%;
+    border-top:2px solid #000;
+    margin:60px auto 15px;
+}
+
+.sig-name{
+    color:#0b3b8f;
+    font-weight:600;
+    margin-top:10px;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:25px;
+    border-top:4px solid #0b3b8f;
+    padding-top:15px;
+    text-align:center;
+}
+
+.footer-row{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    font-size:18px;
+}
+
+.footer-note{
+    margin-top:15px;
+    font-style:italic;
+    color:#444;
+}
+
+.page{
+    margin-top:10px;
+    font-weight:600;
+}
+
+@media print{
+    @page{
+        size:A4 portrait;
+        margin:10mm;
+    }
+
+    html, body{
+        width:100%;
+        height:auto;
+        background:white;
+        padding:0;
+        margin:0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .report{
+        width:calc(100% - 20mm);
+        max-width:100%;
+        min-height:auto;
+        margin:0 auto;
+        padding:10mm;
+        border:none;
+        box-shadow:none;
+        background:white;
+        page-break-after:auto;
+        page-break-inside: avoid;
+        overflow: visible;
+    }
+
+    .card,
+    .approval,
+    .signature,
+    .footer,
+    .info-grid,
+    .summary,
+    .description,
+    table,
+    .header{
+        page-break-inside: avoid;
+    }
+
+    table{
+        width:100%;
+        page-break-inside:auto;
+        border-collapse:collapse;
+    }
+
+    tr{
+        page-break-inside:avoid;
+        page-break-after:auto;
+    }
+
+    img{
+        max-width:100%;
+        height:auto;
+    }
+}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="report">
+
+    <div class="header">
+
+        <div class="logo-section">
+            <img src="logo.png" alt="ALSAMAMAT Logo">
+        </div>
+
+        <div class="title-section">
+
+            <div class="title-wrap">
+                <div class="line"></div>
+                <div class="title">OVERTIME REQUEST</div>
+                <div class="line"></div>
+            </div>
+
+            <div class="subline"></div>
+            <div class="report-location" id="reportLocation">📍 </div>
+
+        </div>
+
+    </div>
+
+    <!-- INFORMATION -->
+
+    <div class="card">
+
+        <div class="info-grid">
+
+            <div class="info-item">
+                <span class="icon">📅</span>
+                <span class="label">Date</span>
+                <span class="value" id="dateVal">04-Jun-2026</span>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">🏢</span>
+                <span class="label">Client</span>
+                <span class="value" id="clientVal">AL RAZI</span>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">📋</span>
+                <span class="label">Job Ref No</span>
+                <span class="value" id="jobRefVal">12638</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="card">
+
+        <div class="summary">
+
+            <div class="summary-box">
+                <div class="summary-label">Emp. Qty</div>
+                <div class="summary-value" id="empQtyVal">1</div>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-label">Total OT</div>
+                <div class="summary-hours" id="totalOTVal">1.50 Hrs</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- WORK DESCRIPTION -->
+
+    <div class="card">
+
+        <div class="section-title">
+            📝 WORK DESCRIPTION
+        </div>
+
+        <div class="description">
+            <span id="workDesc">T/A Transfer Assistance</span>
+        </div>
+
+    </div>
+
+    <!-- EMPLOYEE -->
+
+    <div class="card">
+
+        <div class="section-title">
+            👥 EMPLOYEE DETAILS
+        </div>
+
+        <table>
+
+            <tr>
+                <th>#</th>
+                <th>Emp. Code</th>
+                <th>Employee Name</th>
+                <th>Designation</th>
+                <th>OT Hours</th>
+                <th>Timing</th>
+            </tr>
+
+            <tbody id="empTableBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- APPROVAL -->
+
+    <div class="approval">
+        <div style="font-size:40px;">✅</div>
+        <div class="approval-label">Req Approval</div>
+        <div style="font-size:22px;">:</div>
+        <div style="font-size:22px;" id="approverVal">Bharath Desingh</div>
+    </div>
+
+    <!-- SIGNATURE -->
+
+    <div class="signature">
+
+        <div class="sig-box">
+
+            <div class="sig-header">
+                Requested By
+            </div>
+
+            <div class="sig-content">
+
+                <div class="sign-line"></div>
+
+                <div class="sig-name" id="requestedByName">(Requester)</div>
+                <div class="sig-position" id="requestedByPosition"></div>
+
+                <br>
+
+                <b>Date:</b> <span id="requestedDate">04-Jun-2026</span>
+
+            </div>
+
+        </div>
+
+        <div class="sig-box" style="border-left:1px solid #1d4ed8;">
+
+            <div class="sig-header">
+                Approved By
+            </div>
+
+            <div class="sig-content">
+
+                <div class="sign-line"></div>
+
+                <div class="sig-name" id="approvedByName">
+                    Bharath Desingh
+                </div>
+                <div class="sig-position" id="approvedByPosition"></div>
+
+                <br>
+
+                <b>Date:</b> <span id="approvedDate">04-Jun-2026</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        <div class="footer-note">
+            This is a system generated document.
+        </div>
+
+        <div class="page">
+            Page 1 of 1
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+ 
+<script>
+function formatDateForReport(dateString){
+    if(!dateString) return '';
+    const d = new Date(dateString);
+    if(isNaN(d)) return dateString;
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g,'-');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    try{
+        const raw = localStorage.getItem('rpt_payload');
+        if(!raw) return;
+        const p = JSON.parse(raw);
+
+        document.getElementById('dateVal').textContent = formatDateForReport(p.task_date || '');
+        document.getElementById('clientVal').textContent = p.client || '';
+        document.getElementById('jobRefVal').textContent = p.job_no || '';
+        document.getElementById('empQtyVal').textContent = p.no_of_employees || (p.employees ? p.employees.length : '');
+
+        const total = (p.employees || []).reduce((s,e)=> s + (Number(e.ot_hours)||0), 0);
+        document.getElementById('totalOTVal').textContent = total.toFixed(2) + ' Hrs';
+
+        document.getElementById('workDesc').textContent = p.remarks || '';
+        document.getElementById('reportLocation').textContent = p.location ? `📍 ${p.location}` : '';
+
+        const tbody = document.getElementById('empTableBody');
+        tbody.innerHTML = '';
+        (p.employees || []).forEach((emp, idx) =>{
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${idx+1}</td>
+                <td><b>${emp.code||''}</b></td>
+                <td>${emp.name||''}</td>
+                <td>${emp.position||''}</td>
+                <td>${(Number(emp.ot_hours)||0).toFixed(2)} Hrs</td>
+                <td>${emp.time_in||'-'} - ${emp.time_out||'-'}</td>
+            `;
+            tbody.appendChild(tr);
+            const activityRow = document.createElement('tr');
+            activityRow.className = 'activity-detail-row';
+            activityRow.innerHTML = `
+                <td colspan="6"><strong>Activity Remarks:</strong> ${emp.remarks || '-'}</td>
+            `;
+            tbody.appendChild(activityRow);
+        });
+
+        document.getElementById('approverVal').textContent = p.approver || '';
+        document.getElementById('approvedByName').textContent = p.approver || '';
+        document.getElementById('requestedByName').textContent = p.request_by || '';
+        document.getElementById('requestedByPosition').textContent = p.request_by_position || p.request_by_role || p.requester_position || '';
+        document.getElementById('approvedByPosition').textContent = p.approver_position || p.approver_role || '';
+        document.getElementById('requestedDate').textContent = formatDateForReport(p.task_date || '');
+        document.getElementById('approvedDate').textContent = formatDateForReport(p.task_date || '');
+
+    }catch(err){
+        console.error('Failed to populate report from payload', err);
+    }
+
+    // Auto-download PDF if requested
+    if(window.location.search.indexOf('download=1') !== -1){
+        const reportEl = document.querySelector('.report');
+        const filename = `OT_Request_${formatDateForFile(p.task_date || new Date())}.pdf`;
+        if(reportEl && window.html2pdf){
+            const opt = {
+                margin: 10,
+                filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(reportEl).save().catch((err)=>console.error('PDF download failed', err));
+        } else {
+            console.warn('html2pdf library not available.');
+        }
+    }
+});
+
+function formatDateForFile(dateString){
+    const date = new Date(dateString);
+    if(isNaN(date)){
+        return new Date().toISOString().slice(0,10);
+    }
+    return date.toISOString().slice(0,10);
+}
+</script>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALSAMAMAT HR PORTAL</title>
+
+<link rel="icon" type="image/png" href="Logo.png">
+<link rel="shortcut icon" type="image/png" href="Logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-image: url('BG.png');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-color: #0f172a;
+    color:#fff;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+    background:#fff;
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.logo{
+    width:90px;
+    margin-bottom:15px;
+}
+
+h1{
+    color:#0f172a;
+    margin-bottom:8px;
+    font-size:30px;
+}
+
+.subtitle{
+    color:#64748b;
+    margin-bottom:35px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    padding:18px;
+    text-decoration:none;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+    color:white;
+}
+
+.ot{
+    background:#2563eb;
+}
+
+.ot:hover{
+    background:#1d4ed8;
+    transform:translateY(-3px);
+}
+
+.attendance{
+    background:#059669;
+}
+
+.attendance:hover{
+    background:#047857;
+    transform:translateY(-3px);
+}
+
+.footer{
+    margin-top:30px;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+    .container{
+        padding:25px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    .btn{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Company Logo -->
+    <img src="Logo.png" alt="Company Logo" class="logo">
+
+    <h1>ALSAMAMAT HR PORTAL</h1>
+    <p class="subtitle">Select Request Category</p>
+
+    <div class="menu">
+
+        <!-- OT Request Page -->
+        <a href="Request.html" class="btn ot">
+            📋 Overtime Request
+        </a>
+
+        <!-- Manual Attendance Page -->
+        <a href="M_Attn.html" class="btn attendance">
+            🕒 Manual Attendance Reporting
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © 2026 ALSAMAMAT HR System
+    </div>
+
+</div>
+
+</body>
+</html>

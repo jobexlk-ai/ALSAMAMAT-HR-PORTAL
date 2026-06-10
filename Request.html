@@ -1,0 +1,1308 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ALSAMAMAT OT Request System</title>
+
+<link rel="icon" type="image/png" href="Logo.png">
+<link rel="shortcut icon" type="image/png" href="Logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter;
+}
+
+body{
+background:#f1f5f9;
+}
+
+/* app-banner removed: no-op notifications */
+
+/* MAIN */
+.main{
+flex:1;
+padding:25px;
+}
+
+.header{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+margin-bottom:20px;
+display:flex;
+align-items:flex-start;
+justify-content:flex-start;
+gap:12px;
+position:relative;
+}
+
+.header-content{
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+.page-close-btn{
+background:#dc2626;
+color:#ffffff;
+padding:10px 14px;
+border-radius:8px;
+font-weight:600;
+width:auto;
+}
+
+.position-relative{
+  position:relative;
+}
+
+.form-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.form-actions .btn{
+  margin-top:0;
+}
+
+.greeting{
+text-align:right;
+margin-bottom:12px;
+color:#0f172a;
+font-weight:600;
+font-size:16px;
+}
+
+.card{
+  background:linear-gradient(180deg,#ffffff,#fbfdff);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(2,6,23,0.06);
+  margin-bottom:20px;
+  border:1px solid rgba(2,6,23,0.04);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 40px rgba(2,6,23,0.12);
+}
+.card h3{margin:0 0 12px;font-size:18px;color:#0f172a}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #cbd5e1;
+}
+
+.remarks-field{
+grid-column:1 / -1;
+}
+
+/* TABLE */
+.table-container{
+max-height:350px;
+overflow:auto;
+border-radius:8px;
+margin-top:10px;
+border:1px solid #cbd5e1;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:10px;
+position:sticky;
+top:0;
+z-index:2;
+font-size:14px;
+}
+
+td{
+border-bottom:1px solid #e2e8f0;
+padding:6px;
+}
+
+td input{
+font-size:13px;
+}
+
+/* COLUMN WIDTHS */
+th:nth-child(1), td:nth-child(1){width:60px;text-align:center;}
+th:nth-child(2), td:nth-child(2){width:260px;}
+th:nth-child(3), td:nth-child(3){width:90px;}
+th:nth-child(4), td:nth-child(4){width:120px;}
+th:nth-child(5), td:nth-child(5){width:120px;}
+th:nth-child(6), td:nth-child(6){width:90px;}
+th:nth-child(7), td:nth-child(7){width:90px;}
+th:nth-child(8), td:nth-child(8){width:120px;}
+th:nth-child(9), td:nth-child(9){width:200px;}
+
+.btn{
+background:#16a34a;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-top:15px;
+font-weight:600;
+}
+
+.btn.page-close-btn{
+  background:#dc2626;
+  color:#ffffff;
+}
+
+.title-logo{
+  width:64px;
+  height:auto;
+  display:block;
+  margin-right:10px;
+}
+
+.mobile-btn{
+  position:absolute;
+  right:18px;
+  top:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border-radius:8px;
+  background:#2563eb;
+  color:#fff;
+  text-decoration:none;
+}
+.mobile-btn svg{ display:block; }
+
+.header h2{ margin:0; }
+
+.header-location{
+  font-size:13px;
+  color:#64748b;
+  margin-top:6px;
+  text-align:right;
+}
+
+.header-location-link{
+  margin-top:4px;
+  text-align:right;
+}
+
+.header-location-link a{
+  color:#2563eb;
+  text-decoration:none;
+  font-size:12px;
+}
+
+.header-location-link a:hover{
+  text-decoration:underline;
+}
+
+.dialog-actions{
+display:flex;
+align-items:center;
+gap:12px;
+position:absolute;
+top:20px;
+right:20px;
+margin-top:0;
+}
+
+.dialog-actions .btn{
+margin-top:0;
+}
+
+#copyStatus{
+font-size:14px;
+color:#16a34a;
+font-weight:600;
+}
+
+.total-hrs{
+margin-top:12px;
+font-weight:600;
+color:#0f172a;
+text-align:right;
+}
+
+.modal{
+display:none;
+position:fixed;
+z-index:10;
+left:0;
+top:0;
+width:100%;
+height:100%;
+overflow:auto;
+background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+background:white;
+margin:80px auto;
+padding:30px 25px 25px;
+border-radius:10px;
+width:min(900px,95%);
+max-height:calc(100vh - 60px);
+overflow-y:auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+position:relative;
+}
+
+.modal-content h3{
+margin:0 0 14px;
+font-size:24px;
+font-weight:800;
+letter-spacing:0.06em;
+color:#1e293b;
+text-transform: uppercase;
+border-bottom:2px solid #2563eb;
+padding-bottom:10px;
+}
+
+.modal-content pre{
+white-space:pre-wrap;
+word-wrap:break-word;
+font-family:"Courier New", monospace;
+font-size:14px;
+line-height:1.6;
+background:#f8fafc;
+color:#0f172a;
+border:1px solid #cbd5e1;
+border-radius:10px;
+padding:20px;
+margin:0;
+}
+
+.dialog-table,
+.dialog-table th,
+.dialog-table td{
+border:1px solid #cbd5e1;
+border-collapse:collapse;
+}
+
+.dialog-table th,
+.dialog-table td{
+font-size:12px;
+}
+
+.dialog-table{
+width:100%;
+margin-bottom:20px;
+ table-layout:auto;
+}
+
+.dialog-table th:nth-child(2), .dialog-table td:nth-child(2){
+width:80px;
+}
+
+.dialog-table th:nth-child(3), .dialog-table td:nth-child(3){
+width:260px;
+}
+
+.dialog-table th,
+.dialog-table td{
+padding:10px;
+text-align:left;
+vertical-align:top;
+white-space:normal;
+word-break:break-word;
+}
+
+.dialog-table th{
+background:#eef2ff;
+color:#1e293b;
+font-weight:700;
+}
+
+.dialog-table tbody tr:nth-child(odd){
+background:#f8fafc;
+}
+
+.modal .close{
+position:absolute;
+top:18px;
+right:24px;
+font-size:24px;
+font-weight:700;
+color:#334155;
+cursor:pointer;
+}
+
+@media (max-width: 1024px) {
+  body {
+    flex-direction: column;
+  }
+
+  .main {
+    padding: 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .remarks-field {
+    grid-column: auto;
+  }
+
+  .table-container {
+    max-height: none;
+  }
+
+  .table-container table {
+    min-width: 100%;
+  }
+
+  .dialog-actions {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 14px;
+  }
+
+  .header {
+    padding: 14px;
+  }
+
+  .card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  input, select {
+    padding: 12px;
+  }
+
+  th, td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="header">
+<img src="Logo.png" alt="Company Logo" class="title-logo">
+<a id="mobileIcon" class="mobile-btn" href="mobile.html" title="Mobile" aria-label="Open Mobile View">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="7" y="2" width="10" height="20" rx="2" stroke="#fff" stroke-width="1.2" fill="none" />
+    <circle cx="12" cy="18" r="0.8" fill="#fff" />
+  </svg>
+</a>
+<div class="header-content">
+  <h2>Overtime Request</h2>
+  <div id="headerLocation" class="header-location">📍 Waiting for GPS update...</div>
+  <div id="headerLocationLinkWrapper" class="header-location-link" style="display:none;">
+    <a id="headerLocationLink" href="#" target="_blank" rel="noopener">View coordinates</a>
+  </div>
+</div>
+</div>
+
+<div id="greeting" class="greeting"></div>
+
+<form id="otForm">
+
+<div class="card">
+
+<h3>Request Information</h3>
+
+<div class="grid">
+
+<div>
+<label>Date</label>
+<input type="date" id="taskDate" required>
+</div>
+
+<div>
+<label>Request By</label>
+<select id="requestBy" required>
+<option value="" disabled selected>--</option>
+<option>MD Adil</option>
+<option>Pravin</option>
+<option>Rashid Jameel</option>
+<option>Afzal Hussain</option>
+<option>Dulal Abdulrahman</option>
+<option>Dawood Ismail</option>
+<option>Ahmad Zain</option>
+<option>Khaliquzzaman</option>
+<option>Shahnawaz Shaikh</option>
+<option>Mohamed Navaz</option>
+<option>Asif Naveed</option>
+</select>
+</div>
+
+<div>
+<label>Approver</label>
+<select id="approver" required>
+<option value="" disabled selected>--</option>
+<option>Sultan Almarwani</option>
+<option>Karim Whdan</option>
+<option>Bharath Desingh</option>
+</select>
+</div>
+
+<div>
+<label>Job No</label>
+<input type="text" id="jobNo" required oninput="this.value=this.value.toUpperCase()">
+</div>
+
+<div>
+<label>Client</label>
+<input type="text" id="client" required>
+</div>
+
+<div>
+<label>No Of Employees</label>
+<input type="number" id="no_emp" onchange="generateRows()" required min="1">
+</div>
+
+</div>
+
+<div style="margin-top:15px;">
+<label>Remarks</label>
+<input type="text" id="remarks" required style="width:100%;">
+</div>
+<input type="hidden" id="gpsLatitude">
+<input type="hidden" id="gpsLongitude">
+<input type="hidden" id="gpsAccuracy">
+<input type="hidden" id="locationName">
+</div>
+
+<div class="card">
+
+<h3>Employee Details</h3>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Seq</th>
+<th>Name</th>
+<th>Code</th>
+<th>Time In</th>
+<th>Time Out</th>
+<th>Break Hrs</th>
+<th>Next Day</th>
+<th>OT Hrs</th>
+<th>Activity Remarks</th>
+</tr>
+</thead>
+
+<tbody id="employeeTable"></tbody>
+
+</table>
+
+</div>
+
+<div class="total-hrs">Total OT Hours : <span id="totalOTHours">0.00</span></div>
+
+<div class="form-actions">
+  <button id="pageCloseBtn" class="btn page-close-btn" type="button">Close</button>
+  <button class="btn" type="submit">Submit</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+<div id="messageDialog" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Preview</h3>
+    <div id="dialogTable"></div>
+    <pre id="dialogMessage" style="display:block; white-space:pre; overflow:auto; max-height:60vh;"></pre>
+    <div class="dialog-actions">
+      <button id="copyMessageBtn" class="btn" type="button">Copy to Clipboard</button>
+      <button id="downloadMessageBtn" class="btn" type="button">Download Notepad</button>
+      <button id="printPdfBtn" class="btn" type="button" style="background:#0b3b8f;">Download PDF</button>
+      <button id="closeDialogBtn" class="btn" type="button" style="background:#e2e8f0; color:#0f172a;">Edit</button>
+      <button id="goBaseBtn" class="btn" type="button" style="background:#e2e8f0; color:#0f172a; margin-left:8px;">Close</button>
+      <span id="copyStatus"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+
+/* AUTO DATE */
+document.getElementById("taskDate").valueAsDate = new Date();
+
+/* EMPLOYEE MASTER */
+const employees = {
+"Sultan Salman Ghannam Al Marwani":{code:"SA0100",position:"General Manager"},
+"Karim Elsayed Mahmoud Yousef":{code:"EG0103",position:"Executive Manager"},
+"Shahnawaz Mohammed Ismail Shaikh":{code:"IN0104",position:"Cost Financial Audit Manager"},
+"Jayachandran Vadakara K. Thodi":{code:"IN0121",position:"Sr. Fabricator"},
+"Ehtesham Ahmad Khan":{code:"IN0129",position:"Sr. Electrical Technician"},
+"Muhammad Iqbal Hayat Ullah Khan":{code:"PA0151",position:"Valve Technician"},
+"Muhammad Asif Naveed Bashir Ahmed":{code:"PA0155",position:"Instrument & Hydrotesting Leader"},
+"Fatima Saeed Al Jehani":{code:"SA0163",position:"Cost Accounts Manager"},
+"Amal Saeed Al-Juhni":{code:"SA0165",position:"Data Entry Cleark"},
+"Muhammad Faisal Chaudhry Ashiq Hussain":{code:"PA0201",position:"Rigger - ( Level II )"},
+"Zafar Iqbal Muhammad Abdullah":{code:"PA0204",position:"Sr. Valve technician"},
+"Haitham Mohammed Ahmed Al Haj":{code:"SU0206",position:"Purchaser"},
+"Abdullatif Hulayyil Saeed Almarwani":{code:"SA0207",position:"Public Relations Officer"},
+"Liaqat Ali Abdul Sattar":{code:"PA0208",position:"Valve Technician"},
+"Muhammad Kaleem Purdil Khan":{code:"PA0211",position:"Sr. Rigger & Sand Blaster"},
+"Norah Hamed Saleh Al Marwani":{code:"SA0212",position:"Data Entry Cleark"},
+"Dawoodu Ismail":{code:"IN0214",position:"Logistics Cordinator"},
+"Pandian Selvam Selvam":{code:"IN0219",position:"Driver"},
+"Arun Kumar Singh":{code:"IN0227",position:"Sr. Machinist"},
+"Md Khairul Islam Abdus":{code:"BL0228",position:"Electrical Technician"},
+"Ali Wasel Marzouk Al Alwani":{code:"SA0232",position:"Security Guard"},
+"Mohd Asif Madar Bux":{code:"IN0236",position:"Valve Technician"},
+"Md Adil Md Tashlim":{code:"IN0237",position:"Operations Manager"},
+"Mohammad Irfan":{code:"IN0240",position:"Sr. Motor Rewinder"},
+"Baseer Mohamed Haniffa":{code:"SL0241",position:"Driver"},
+"Guman Pariyar":{code:"NP0243",position:"Mechanical Helper"},
+"Panchamani Budha Magar":{code:"NP0244",position:"Driver"},
+"Ram Bahadur Khatri":{code:"NP0247",position:"Mechanical Helper"},
+"Ramu Godiya":{code:"NP0250",position:"Mechanical Helper"},
+"Arjun Godiya":{code:"NP0251",position:"Mechanical Helper"},
+"Muhannad Bin Salman Bin Ghanem Al Marwani":{code:"SA0257",position:"Purchaser"},
+"Ahamed Tammin Zain":{code:"SL0265",position:"Sr. Cordinator"},
+"Hamza Olyan Ali Al-Johni":{code:"SA0266",position:"Security Guard"},
+"Khuram Riaz Muhammad Riaz":{code:"PA0268",position:"Valve Technician"},
+"Muhammad Rashid Muhammad Jameel":{code:"PA0270",position:"Instrumentation Supervisor"},
+"Sultan Room -- Ghani":{code:"PA0274",position:"Mechanical Helper"},
+"Prem Khatri":{code:"NP0282",position:"Mechanical Helper"},
+"Jitesh Dhimal ":{code:"NP0283",position:"Mechanical Helper"},
+"Pravin Retnasamy Premalatha":{code:"IN0288",position:"Electrical Engineer"},
+"Man Bahadur Dhimal":{code:"NP0291",position:"Mechanical Helper"},
+"Bhim Bahadur Pariyar":{code:"NP0293",position:"Mechanical Helper"},
+"Abdul Rehman Nazir  Ahmad":{code:"PA0295",position:"Multi Welder"},
+"Muhammadh Afzal Hussain Mureed":{code:"PA0297",position:"Instrmentation Supervisor"},
+"Renjith Kumar Madathilayyathu Reghunathan":{code:"IN0303",position:"Painter"},
+"Kashif Ahmad Malik Altaf Ahmad":{code:"PA0304",position:"Instrument Technician"},
+"Khurram Raza Munir Hussain Shah":{code:"PA0310",position:"Sr. Instrument Technician"},
+"Raju Ahmed":{code:"BL0311",position:"Motor Rewinder"},
+"Sara Ayman Shaikh":{code:"SA0321",position:"Senior Accountant"},
+"Kamran Mustafa Momin":{code:"IN0324",position:"QAQC Engineer"},
+"Abdullah Bin Rashid Bin Shatyan Alsinani":{code:"SA0325",position:"Security Guard"},
+"Muhammad Afaq Shakeel Shakeel Ahmad":{code:"PA0335",position:"Store Keeper"},
+"Sarathlal Konnath":{code:"IN0369",position:"Lead Planning Engineer"},
+"Fayez Jamaan Alaouni Aljuhani":{code:"SA0411",position:"Security Guard"},
+"Reham Anwar Khairallah":{code:"SA0421",position:"Executive Assistant"},
+"Raghad Altayeb":{code:"SA0424",position:"HR Specialist"},
+"Shamim Uddin":{code:"BL0425",position:"Office Boy"},
+"Mohamed Simak M S Hameed":{code:"SL0426",position:"Sr. Cordinator"},
+"Amjad Ali Muhammad Rafique":{code:"PA0429",position:"PWHT Technician"},
+"Md Abu Hanifa Sagor":{code:"BL0430",position:"Motor Rewinder"},
+"Puthenpurayil Mohanan Manoj Kumar":{code:"IN0431",position:"PWHT Technician"},
+"Ajith Kumar Kandamkulam Vijayan":{code:"IN0432",position:"PWHT Technician"},
+"Mohammad Adeeb Mohammad Yadulla":{code:"IN0433",position:"Senior Accountant"},
+"Mohamed Nazar Mohamed Navaz":{code:"SL0434",position:"Executive Assistant"},
+"Abdul Ahad Khan":{code:"IN0437",position:"Mechanical Technician"},
+"Ijhar Ahmad":{code:"IN0441",position:"Valve Technician"},
+"Mohammad Rashid":{code:"IN0442",position:"Valve Technician"},
+"Mohammed Arif Sikander Shaikh":{code:"IN0443",position:"Valve Technician"},
+"Mohammad Khaliquzzaman":{code:"IN0446",position:"Site Engineer"},
+"Mohammad Azam Ansari":{code:"IN0447",position:"Instrument Technician"},
+"Mohammad -- Harish":{code:"IN0453",position:"Valve Technician"},
+"Mohammad -- Zahid":{code:"IN0454",position:"Painter"},
+"Md Yasin -- Md Kalim":{code:"IN0455",position:"Mechanical Helper"},
+"Jia Uddin":{code:"IN0456",position:"Mechanical Helper"},
+"Samsad -- Alam":{code:"IN0457",position:"Valve Technician"},
+"Mohammad -- Aslam":{code:"IN0459",position:"Sand Blaster"},
+"Mohammad Nadeem":{code:"IN0460",position:"Machinist"},
+"Heyson Kadeparambil John Harison":{code:"IN0461",position:"Estimation Engineer"},
+"Bharath Dhesingh":{code:"IN0463",position:"Regional Manager"},
+"Md Danish Nabi":{code:"IN0464",position:"Estimation Engineer"},
+"Mohammed Jamil Hussain":{code:"BL0465",position:"Machinist"},
+"Boopathy Balasubramanian":{code:"IN0466",position:"QAQC Engineer"},
+"Hafiz Ghulam Mujtaba Shah Muhammad":{code:"PA0467",position:"Driver"},
+"Shyam Sanjay Ramesh":{code:"IN0468",position:"Jr. Mechanical Engineer"},
+"Samin Ahmad Sheikh":{code:"NP0472",position:"Mechanical Helper"},
+"Mohammad Naushad Tashlim":{code:"IN0473",position:"Instrumenet & Control Valve Technician"},
+"Rania Marie Ahmed Karsou":{code:"SA0474",position:"Senior Accountant"},
+"Akhil Jagadeesh":{code:"IN0475",position:"Instrumenet & Control Valve Technician"},
+"Ram Gambheer":{code:"IN0476",position:"Valve Technician"},
+"Mian Mohammad Gawharul Haq Mian Hussain Shah":{code:"PA0479",position:"HSE Officer"},
+"Abeer Hasan H Tahlawi":{code:"SA0480",position:"HR Specialist"},
+"MD Arman MD Jamil":{code:"IN0482",position:"Purchasing Engineer"},
+"Abdul Basith Mohamed Imran":{code:"SL0484",position:"Accountant & Document Controller"},
+"Hamza Altaf Altaf Hussain":{code:"PA0486",position:"Heavy Driver"},
+"Ramim Hossain":{code:"BL0488",position:"Mechanical Helper"},
+"Jowel Miah":{code:"BL0489",position:"Mechanical Helper"},
+"Joyel Mia":{code:"BL0490",position:"Mechanical Helper"},
+"Biplob Ahalw Saqe":{code:"BL0492",position:"Mechanical Helper"},
+"MD Emon":{code:"BL0493",position:"Mechanical Helper"},
+"Yousub Miah":{code:"BL0494",position:"Mechanical Helper"},
+"Yazed Helal D Althobaiti":{code:"SA0497",position:"Receptionist"},
+"Mohammed Asif Fazal Hussain":{code:"IN0498",position:"Heavy Driver"},
+"MD Abdul Rehman.":{code:"IN0499",position:"Jr.Estimation Engineer"},
+"Azharuddin Khan.":{code:"IN0500",position:"Administration Co-ordinator"},
+"Shakir Taslim.":{code:"IN0504",position:"QAQC Engineer"},
+"Muhammad Inthiyaf Mullapalli":{code:"IN0506",position:"Estimation & Planning Engineer"},
+"Mohamed Manazir Hussain Mohamed Mulafir":{code:"SL0507",position:"Store Keeper"},
+"Mohamed Osam Maher Ahmed":{code:"EG0511",position:"Accountant"},
+"Ahmed Zeb Mumtaz":{code:"PA0512",position:"Bus Driver"},
+"Mohammed Dulal Abdur Rahman.":{code:"BL0515",position:"Deputy Workshop Supervisor"},
+"Anas Khalid Muslim Aljuhani":{code:"SA0516",position:"Site Forman"},
+"Faisal Jameel S Alghumuy":{code:"SA0518",position:"Technician"},
+"Wed Ahmed M Alhanafi":{code:"SA0520",position:"Administrative Assistant"},
+"Deepak Gupta Sanjay Gupta":{code:"IN020036",position:"Valve Technician"},
+"Mohammad Iftakhar Alam ":{code:"IN020059",position:"Valve Technician"},
+"Muhammad Afzal":{code:"IN020086",position:"Valve Technician"},
+"Matiur Rahman":{code:"IN020091",position:"Valve Technician"},
+"Mohammad Faiyaz Alam":{code:"IN020099",position:"Valve Technician"},
+"Waseem Saleh":{code:"PA020209",position:"Valve Technician"},
+"Naushad Ahamad.":{code:"IN020216",position:"QAQC Inspector"},
+"Abdulrahman Almistadi":{code:"SA0521",position:"Marketing & Sales Specialist"},
+};
+
+const saveApiUrl = "http://127.0.0.1:8000/backend/save_ot.php";
+
+/* DATALIST */
+document.body.insertAdjacentHTML("beforeend",`
+<datalist id="employeeList">
+${Object.keys(employees).map(e=>`<option value="${e}">`).join('')}
+</datalist>
+`);
+
+async function saveOtRequest(payload){
+  const response = await fetch(saveApiUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const responseText = await response.text();
+  let result = null;
+  try { result = JSON.parse(responseText); } catch (error) { result = null; }
+
+  if(!response.ok || !result || !result.success){
+    throw new Error(result && result.message ? result.message : responseText || "Unable to save OT request.");
+  }
+
+  return result;
+}
+
+function updateTotalOTHours(){
+let total = 0;
+let rows = document.querySelectorAll("#employeeTable .othrs");
+rows.forEach((input)=>{
+ total += parseFloat(input.value || 0);
+});
+
+let totalEl = document.getElementById("totalOTHours");
+if(totalEl){
+ totalEl.textContent = total.toFixed(2);
+}
+}
+
+/* GENERATE ROWS */
+function generateRows(){
+
+let count = parseInt(document.getElementById("no_emp").value) || 0;
+let table = document.getElementById("employeeTable");
+
+table.innerHTML = "";
+
+for(let i=0;i<count;i++){
+
+table.innerHTML += `
+<tr>
+
+<td style="text-align:center;font-weight:600;">
+${i+1}
+</td>
+
+<td>
+<input list="employeeList" class="empname" onchange="fillEmployee(this)" placeholder="Employee Name">
+</td>
+
+<td>
+  <input class="code" readonly>
+  <input type="hidden" class="pos">
+</td>
+<td><input type="time" class="time-in" onchange="calculateOT(this)"></td>
+<td><input type="time" class="time-out" onchange="calculateOT(this)"></td>
+<td><input type="number" step="0.25" min="0" class="break-hrs" value="0" onchange="calculateOT(this)"></td>
+
+<td style="text-align:center;">
+<input type="checkbox" class="next-day" onchange="calculateOT(this)" title="Check if time out is next day">
+</td>
+
+<td><input class="othrs" readonly></td>
+
+<td><input class="remarks-row"></td>
+
+</tr>
+`;
+}
+
+updateTotalOTHours();
+}
+
+function isDuplicateEmployee(name, currentInput){
+  if(!name) return false;
+  let normalized = name.trim();
+  let otherNames = Array.from(document.querySelectorAll("#employeeTable .empname"))
+    .filter(input => input !== currentInput)
+    .map(input => input.value.trim())
+    .filter(Boolean);
+  return otherNames.includes(normalized);
+}
+
+/* FILL EMPLOYEE */
+function fillEmployee(input){
+
+let row = input.closest("tr");
+let name = input.value.trim();
+
+if(isDuplicateEmployee(name, input)){
+  console.warn(`Duplicate employee "${name}" is not allowed. Please choose a different employee.`);
+  input.value = "";
+  row.querySelector(".code").value = "";
+  row.querySelector(".pos").value = "";
+  return;
+}
+
+let emp = employees[input.value];
+
+if(!emp){
+row.querySelector(".code").value = "";
+row.querySelector(".pos").value = "";
+return;
+}
+
+row.querySelector(".code").value = emp.code;
+row.querySelector(".pos").value = emp.position;
+}
+
+/* CALCULATE OT */
+function calculateOT(input){
+
+let row = input.closest("tr");
+
+let name = row.querySelector(".empname").value;
+
+let inTime = row.querySelector(".time-in").value;
+let outTime = row.querySelector(".time-out").value;
+let nextDay = row.querySelector(".next-day").checked;
+
+if(!name || !inTime || !outTime){
+ row.querySelector(".othrs").value = "";
+ updateTotalOTHours();
+ return;
+}
+
+let start = new Date(`1970-01-01T${inTime}:00`);
+let end = new Date(`1970-01-01T${outTime}:00`);
+
+// If end time is before start time, or if next-day checkbox is checked, assume it's next day
+if(end < start || nextDay){
+ end = new Date(end.getTime() + 24 * 60 * 60 * 1000); // Add 24 hours
+}
+
+let hrs = (end - start) / 36e5; // Convert milliseconds to hours
+
+let breakHrs = parseFloat(row.querySelector('.break-hrs')?.value || 0);
+hrs = hrs - breakHrs;
+if(hrs < 0) hrs = 0;
+
+row.querySelector(".othrs").value = hrs.toFixed(2);
+updateTotalOTHours();
+}
+
+/* SUBMIT - FINAL NOTEPAD FORMAT */
+const requestorPositions = {
+  "MD Adil": "Operations Manager",
+  "Pravin": "Electrical Engineer",
+  "Rashid Jameel": "Instrumentation Supervisor",
+  "Afzal Hussain": "Instrumentation Supervisor",
+  "Dulal Abdulrahman": "Deputy Workshop Supervisor",
+  "Dawood Ismail": "Logistics Coordinator",
+  "Ahmad Zain": "Sr. Coordinator",
+  "Khaliquzzaman": "Site Engineer",
+  "Shahnawaz Shaikh": "Cost Financial Audit Manager",
+  "Mohamed Navaz": "Executive Assistant",
+  "Asif Naveed": "Instrument & Hydrotesting Leader"
+};
+const approverPositions = {
+  "Sultan Almarwani": "General Manager",
+  "Karim Whdan": "Executive Manager",
+  "Bharath Desingh": "Regional Manager"
+};
+
+document.getElementById("otForm").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+let requestBy = document.getElementById("requestBy").value;
+let taskDate = document.getElementById("taskDate").value;
+let jobNo = document.getElementById("jobNo").value;
+let client = document.getElementById("client").value;
+let approver = document.getElementById("approver").value;
+let noEmp = document.getElementById("no_emp").value;
+let remarks = document.getElementById("remarks").value;
+let locationName = document.getElementById("locationName")?.value || "";
+let gpsLatitude = document.getElementById("gpsLatitude")?.value || "";
+let gpsLongitude = document.getElementById("gpsLongitude")?.value || "";
+let gpsAccuracy = document.getElementById("gpsAccuracy")?.value || "";
+let totalOTHours = 0;
+
+let rows = document.querySelectorAll("#employeeTable tr");
+let selectedNames = [];
+let duplicateFound = false;
+
+rows.forEach((r)=>{
+  let name = r.querySelector(".empname").value.trim();
+  if(name){
+    if(selectedNames.includes(name)){
+      duplicateFound = true;
+    } else {
+      selectedNames.push(name);
+    }
+  }
+  totalOTHours += parseFloat(r.querySelector(".othrs").value || 0);
+});
+
+if(duplicateFound){
+  console.warn("Duplicate employee names are not allowed. Please remove duplicates before submitting.");
+  return;
+}
+
+const payload = {
+  request_by: requestBy,
+  request_by_position: requestorPositions[requestBy] || "",
+  task_date: taskDate,
+  job_no: jobNo,
+  client: client,
+  approver: approver,
+  approver_position: approverPositions[approver] || "",
+  no_of_employees: Number(noEmp || 0),
+  remarks: remarks,
+  location: locationName,
+  gps_latitude: gpsLatitude,
+  gps_longitude: gpsLongitude,
+  gps_accuracy: gpsAccuracy,
+  employees: Array.from(rows).map((r) => {
+    const name = r.querySelector(".empname").value.trim();
+    if(!name) return null;
+
+    return {
+      name,
+      code: r.querySelector(".code").value.trim(),
+      position: r.querySelector(".pos").value.trim(),
+      time_in: r.querySelector(".time-in").value || "",
+      time_out: r.querySelector(".time-out").value || "",
+      ot_hours: parseFloat(r.querySelector(".othrs").value || 0),
+      ot_pay: 0,
+      remarks: r.querySelector(".remarks-row").value || ""
+    };
+  }).filter(Boolean)
+};
+
+let calculatedTotalPay = 0;
+payload.employees.forEach(emp => { calculatedTotalPay += Number(emp.ot_pay || 0); });
+
+/* HEADER */
+let topBorder = "═══════════════════════════";
+let separator = "─────────────────────";
+let otTitle = "🟢🟢 *OVERTIME REQUEST* 🟢🟢";
+let workDescTitle = "📝 *Work Description*";
+let employeeTitle = "👥 *EMPLOYEE DETAILS*";
+
+let formatDate = (dateString) => {
+  if(!dateString) return "-";
+  let date = new Date(dateString);
+  if(isNaN(date)) return dateString;
+  return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-');
+};
+
+let buildPreviewText = (taskDate, jobNo, client, noEmp, totalOT, approver, remarks, locationName, gpsLatitude, gpsLongitude, gpsAccuracy, rows) => {
+  let safeJobNo = jobNo || "-";
+  let safeClient = client || "-";
+  let safeNoEmp = noEmp || "-";
+  let safeApprover = approver || "-";
+  let safeRemarks = remarks || "-";
+  let safeLocationName = locationName || "-";
+  let safeGpsLatitude = gpsLatitude || "-";
+  let safeGpsLongitude = gpsLongitude || "-";
+  let safeGpsAccuracy = gpsAccuracy ? `${gpsAccuracy}m` : "-";
+  let emojiNumbers = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+
+  let lines = [
+    "✦•··· *OVERTIME REQUEST* ···•✦",
+    "═════════════════════════",
+    `📅 *Date       :*   ${formatDate(taskDate)}`,
+    `🏢 *Client     :*   ${safeClient}`,
+    `📌 *Job Ref No :*   ${safeJobNo}`,
+    `📍 *Location   :*   ${safeLocationName}`,
+    "",
+    `👷 *Emp. Qty   :*  ${safeNoEmp}`,
+    `⏱  *Total OT   :*  ${totalOT.toFixed(2)} Hrs`,
+    "═════════════════════════",
+    "📝 *Work Description*",
+    safeRemarks,
+    "═════════════════════════",
+    "👥 *EMPLOYEE DETAILS*",
+    "─────────────────────"
+  ];
+
+  rows.forEach((r, index) => {
+    let name = r.querySelector(".empname").value;
+    if(!name) return;
+
+    let code = r.querySelector(".code").value || "-";
+    let position = r.querySelector(".pos").value || "-";
+    let hrs = parseFloat(r.querySelector(".othrs").value || 0);
+    let inTime = r.querySelector(".time-in").value || "-";
+    let outTime = r.querySelector(".time-out").value || "-";
+    let nextDay = r.querySelector(".next-day").checked;
+    let activity = r.querySelector(".remarks-row")?.value || "-";
+    let timeDisplay = nextDay ? `${outTime} (Next Day)` : outTime;
+
+    lines.push(`${emojiNumbers[index] || `${index + 1}️⃣`} *${code}*`);
+    lines.push(`*${name}* - ${hrs.toFixed(2)} Hrs`);
+    lines.push(position);
+    lines.push("");
+    lines.push(`*🕒 Timing   :*  ${inTime} - ${timeDisplay}`);
+    lines.push(`*📌 Activity :* ${activity}`);
+    lines.push("─────────────────────");
+  });
+
+  lines.push(`✅ *Req Approval :* ${safeApprover}`);
+  lines.push("═════════════════════════");
+
+  return lines.join("\n");
+};
+
+let safeTaskDate = formatDate(taskDate);
+let safeJobNo = jobNo || "-";
+let safeClient = client || "-";
+let safeNoEmp = noEmp || "-";
+let safeApprover = approver || "-";
+let safeRemarks = remarks || "-";
+
+let msg = buildPreviewText(taskDate, safeJobNo, safeClient, safeNoEmp, totalOTHours, safeApprover, safeRemarks, locationName, gpsLatitude, gpsLongitude, gpsAccuracy, rows);
+
+let dialogTableEl = document.getElementById("dialogTable");
+let dialogMessageEl = document.getElementById("dialogMessage");
+if(dialogTableEl){
+  dialogTableEl.innerHTML = "";
+  dialogTableEl.style.display = "none";
+}
+if(dialogMessageEl){
+  dialogMessageEl.textContent = msg;
+  dialogMessageEl.style.display = "block";
+}
+let dialogEl = document.getElementById("messageDialog");
+if(dialogEl){
+  dialogEl.style.display = "block";
+}
+
+// keep last preview payload available for report/print
+window.lastRptPayload = payload;
+window.lastRptMsg = msg;
+
+const copyBtnEl = document.getElementById("copyMessageBtn");
+const copyStatusEl = document.getElementById("copyStatus");
+if(copyStatusEl){
+  copyStatusEl.textContent = "";
+}
+if(copyBtnEl){
+  copyBtnEl.disabled = false;
+}
+
+try {
+  const result = await saveOtRequest(payload);
+  if(result && result.request_id){
+    console.log(`OT request saved successfully. Request ID: ${result.request_id}`);
+    if(dialogMessageEl){
+      dialogMessageEl.textContent = msg + `\n\nSaved Request ID: ${result.request_id}`;
+    }
+  }
+} catch (error) {
+  console.error(`Save failed: ${error.message}`);
+  return;
+}
+
+/* RESET */
+document.getElementById("otForm").reset();
+document.getElementById("employeeTable").innerHTML = "";
+document.getElementById("taskDate").valueAsDate = new Date();
+updateTotalOTHours();
+
+});
+
+const dialog = document.getElementById("messageDialog");
+const dialogClose = dialog?.querySelector(".close");
+const closeDialogBtn = document.getElementById("closeDialogBtn");
+const copyMessageBtn = document.getElementById("copyMessageBtn");
+const copyStatus = document.getElementById("copyStatus");
+
+if(dialogClose){
+  dialogClose.addEventListener("click", () => {
+    dialog.style.display = "none";
+  });
+}
+
+if(closeDialogBtn){
+  closeDialogBtn.addEventListener("click", () => {
+    if(dialog) dialog.style.display = "none";
+  });
+}
+
+const goBaseBtn = document.getElementById("goBaseBtn");
+if(goBaseBtn){
+  goBaseBtn.addEventListener("click", () => {
+    window.location.href = "basepage.html";
+  });
+}
+
+const pageCloseBtn = document.getElementById("pageCloseBtn");
+if(pageCloseBtn){
+  pageCloseBtn.addEventListener("click", () => {
+    window.location.href = "basepage.html";
+  });
+}
+
+const downloadMessageBtn = document.getElementById("downloadMessageBtn");
+const printPdfBtn = document.getElementById("printPdfBtn");
+
+const buildReportPayload = () => {
+  const requestBy = document.getElementById("requestBy")?.value || "";
+  const taskDate = document.getElementById("taskDate")?.value || "";
+  const jobNo = document.getElementById("jobNo")?.value || "";
+  const client = document.getElementById("client")?.value || "";
+  const approver = document.getElementById("approver")?.value || "";
+  const noEmp = document.getElementById("no_emp")?.value || "";
+  const remarks = document.getElementById("remarks")?.value || "";
+
+  const rows = document.querySelectorAll("#employeeTable tr");
+  return {
+    request_by: requestBy,
+    task_date: taskDate,
+    job_no: jobNo,
+    client: client,
+    approver: approver,
+    no_of_employees: Number(noEmp || 0),
+    remarks: remarks,
+    employees: Array.from(rows).map((r) => {
+      const name = r.querySelector(".empname")?.value.trim();
+      if(!name) return null;
+
+      return {
+        name,
+        code: r.querySelector(".code")?.value.trim() || "",
+        position: r.querySelector(".pos")?.value.trim() || "",
+        time_in: r.querySelector(".time-in")?.value || "",
+        time_out: r.querySelector(".time-out")?.value || "",
+        ot_hours: parseFloat(r.querySelector(".othrs")?.value || 0),
+        ot_pay: 0,
+        remarks: r.querySelector(".remarks-row")?.value || ""
+      };
+    }).filter(Boolean)
+  };
+};
+
+if(copyMessageBtn){
+  copyMessageBtn.addEventListener("click", async () => {
+    const dialogMessageEl = document.getElementById("dialogMessage");
+    const textToCopy = dialogMessageEl ? dialogMessageEl.textContent : "";
+
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      if(copyStatus){
+        copyStatus.textContent = "Copied!";
+      }
+    } catch (error) {
+      if(copyStatus){
+        copyStatus.textContent = "Copy failed.";
+      }
+      console.error("Clipboard copy failed:", error);
+    }
+  });
+}
+
+if(downloadMessageBtn){
+  downloadMessageBtn.addEventListener("click", () => {
+    const dialogMessageEl = document.getElementById("dialogMessage");
+    const textToDownload = dialogMessageEl ? dialogMessageEl.textContent : "";
+    const blob = new Blob([textToDownload], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "OT_Request.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    if(copyStatus){
+      copyStatus.textContent = "Downloaded!";
+    }
+  });
+}
+
+if(printPdfBtn){
+  printPdfBtn.addEventListener('click', () => {
+    const data = window.lastRptPayload && window.lastRptPayload.employees?.length ? window.lastRptPayload : buildReportPayload();
+    if(!data || !data.employees?.length){
+      console.warn('No report data available to download. Please enter employee details before exporting PDF.');
+      return;
+    }
+
+    try{
+      localStorage.setItem('rpt_payload', JSON.stringify(data));
+      window.open('Rpt.html?download=1', '_blank');
+    }catch(err){
+      console.error('Failed to prepare report data', err);
+    }
+  });
+}
+
+window.addEventListener("click", (event) => {
+  if(event.target === dialog){
+    dialog.style.display = "none";
+  }
+});
+
+function updateGpsFields(lat, lng, accuracy){
+  const headerLocationEl = document.getElementById("headerLocation");
+  const headerLocationLink = document.getElementById("headerLocationLink");
+  const headerLocationLinkWrapper = document.getElementById("headerLocationLinkWrapper");
+  const latInput = document.getElementById("gpsLatitude");
+  const lngInput = document.getElementById("gpsLongitude");
+  const accInput = document.getElementById("gpsAccuracy");
+
+  if(latInput) latInput.value = lat != null ? lat : "";
+  if(lngInput) lngInput.value = lng != null ? lng : "";
+  if(accInput) accInput.value = accuracy != null ? accuracy : "";
+
+  if(headerLocationEl){
+    if(lat == null || lng == null){
+      headerLocationEl.textContent = "📍 GPS location unavailable";
+      if(headerLocationLinkWrapper) headerLocationLinkWrapper.style.display = "none";
+    } else {
+      headerLocationEl.textContent = `📍 ${lat.toFixed(6)}, ${lng.toFixed(6)} (±${accuracy?.toFixed(1) || 0}m)`;
+      if(headerLocationLink && headerLocationLinkWrapper){
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`;
+        headerLocationLink.href = mapsUrl;
+        headerLocationLink.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)} · Open in map`;
+        headerLocationLinkWrapper.style.display = "block";
+      }
+    }
+  }
+}
+
+function handleGpsSuccess(position){
+  const { latitude, longitude, accuracy } = position.coords;
+  updateGpsFields(latitude, longitude, accuracy);
+  reverseGeocode(latitude, longitude);
+}
+
+function reverseGeocode(lat, lng){
+  const locationNameInput = document.getElementById("locationName");
+  const headerLocationEl = document.getElementById("headerLocation");
+  if(!headerLocationEl) return;
+
+  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=10&addressdetails=1`;
+  fetch(url, {
+    headers: {
+      'Accept': 'application/json',
+      'User-Agent': 'OT Request App - al samamat'
+    }
+  })
+  .then(response => response.json())
+  .then(data => {
+    const addr = data.address || {};
+    const placeName = addr.city || addr.town || addr.village || addr.hamlet || addr.suburb || addr.municipality || addr.county || addr.state || data.name || `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+    const region = addr.state || addr.county || addr.region || "";
+    const displayName = region && !placeName.includes(region) ? `${placeName}, ${region}` : placeName;
+
+    if(locationNameInput) locationNameInput.value = displayName;
+    headerLocationEl.textContent = `📍 ${displayName}`;
+  })
+  .catch(() => {
+    if(locationNameInput) locationNameInput.value = "";
+    if(headerLocationEl){
+      headerLocationEl.textContent = `📍 ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+    }
+  });
+}
+
+function handleGpsError(error){
+  const headerLocationEl = document.getElementById("headerLocation");
+  const headerLocationLinkWrapper = document.getElementById("headerLocationLinkWrapper");
+  if(headerLocationEl){
+    headerLocationEl.textContent = `📍 GPS error: ${error.message || "Unable to retrieve location"}`;
+  }
+  if(headerLocationLinkWrapper){
+    headerLocationLinkWrapper.style.display = "none";
+  }
+}
+
+function startGpsWatch(){
+  if(!navigator.geolocation){
+    const headerLocationEl = document.getElementById("headerLocation");
+    const headerLocationLinkWrapper = document.getElementById("headerLocationLinkWrapper");
+    if(headerLocationEl){
+      headerLocationEl.textContent = "📍 Geolocation not supported";
+    }
+    if(headerLocationLinkWrapper){
+      headerLocationLinkWrapper.style.display = "none";
+    }
+    return;
+  }
+
+  navigator.geolocation.watchPosition(handleGpsSuccess, handleGpsError, {
+    enableHighAccuracy: true,
+    maximumAge: 5000,
+    timeout: 20000
+  });
+}
+
+startGpsWatch();
+
+</script>
+
+</body>
+</html>
